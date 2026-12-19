@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone Store — Hệ thống Bán lẻ Công nghệ Trực tuyến</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #f97316;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #fff;
+            padding: 14px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
+        }
+        .nav-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: white;
+        }
+        .brand-logo {
+            background: var(--accent);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+        .brand-text h1 { margin: 0; font-size: 1.25rem; letter-spacing: 0.3px; }
+        .brand-text span { font-size: 0.78rem; opacity: 0.88; display: block; }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .source-pill {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+        .perf-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: #f1f5f9;
+            color: #334155;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .perf-btn:hover { transform: translateY(-1px); }
+        .perf-btn .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #94a3b8;
+            transition: background 0.25s ease;
+        }
+        .perf-btn.boosted {
+            background: #16a34a;
+            color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35);
+        }
+        .perf-btn.boosted .dot {
+            background: #bbf7d0;
+            box-shadow: 0 0 8px #ffffff;
+        }
+
+        .hero {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 20px 32px;
+        }
+        .hero-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .hero-title h2 { margin: 0 0 4px; font-size: 1.35rem; color: var(--text); }
+        .hero-title p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+        .search-box {
+            display: flex;
+            gap: 8px;
+            min-width: 280px;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 9px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primary); }
+
+        .container { max-width: 1240px; margin: 24px auto; padding: 0 20px; }
+        .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+        .tab-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn:hover, .tab-btn.active {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .shop-layout {
+            display: grid;
+            grid-template-columns: 1fr 370px;
+            gap: 24px;
+            align-items: start;
+        }
+        @media (max-width: 960px) { .shop-layout { grid-template-columns: 1fr; } }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+            gap: 16px;
+        }
+        .product-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+        }
+        .product-thumb {
+            height: 115px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
+            position: relative;
+        }
+        .sku-tag {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(15, 23, 42, 0.72);
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .cat-tag {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #fff;
+            color: var(--primary);
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .product-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .product-price { color: var(--danger); font-weight: 800; font-size: 1.08rem; }
+        .product-stock { font-size: 0.8rem; color: var(--success); font-weight: 600; margin: 4px 0 12px; }
+        .product-stock.out { color: var(--danger); }
+
+        .buy-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .buy-btn:hover { background: var(--primary-dark); }
+        .buy-btn:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+        .checkout-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            position: sticky;
+            top: 82px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+        }
+        .checkout-card h3 {
+            margin: 0 0 14px;
+            font-size: 1.08rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            background: #fff;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary); }
+
+        .summary-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 14px 0;
+        }
+        .summary-row { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 6px; color: var(--muted); }
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text);
+            border-top: 1px solid var(--border);
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+        .summary-total span:last-child { color: var(--danger); }
+
+        .order-submit-btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            width: 100%;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .order-submit-btn:hover { opacity: 0.92; }
+
+        .inline-msg {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            display: none;
+        }
+        .inline-msg.ok { background: var(--success-bg); color: #166534; display: block; }
+        .inline-msg.err { background: #fee2e2; color: #991b1b; display: block; }
+
+        .orders-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 28px;
+        }
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .orders-header h3 { margin: 0; font-size: 1.05rem; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #f8fafc; color: var(--muted); font-weight: 600; }
+        .status-pill {
+            background: var(--success-bg);
+            color: #166534;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: #0f172a;
+            color: #fff;
+            padding: 14px 18px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+            font-size: 0.9rem;
+            max-width: 360px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            border-left: 4px solid var(--primary);
+            animation: slideIn 0.25s ease-out;
+        }
+        .toast.boosted { border-left-color: #22c55e; }
+        .toast.standard { border-left-color: #f59e0b; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <a href="/" class="brand">
+            <div class="brand-logo">TZ</div>
+            <div class="brand-text">
+                <h1>TechZone Store</h1>
+                <span>Siêu thị Thiết bị Công nghệ Chính hãng</span>
+            </div>
+        </a>
+
+        <div class="nav-actions">
+            <span class="source-pill" id="source-badge">Dữ liệu: Đang đồng bộ...</span>
+            <button id="pool-btn" class="perf-btn {{ 'boosted' if pool_enabled else '' }}" onclick="toggleMode('pool')" title="Bật/tắt Connection Pool (chỉ quản trị viên)">
+                <span class="dot"></span><span id="pool-label">{{ 'Pool: BẬT' if pool_enabled else 'Pool: TẮT' }}</span>
+            </button>
+            <button id="cache-btn" class="perf-btn {{ 'boosted' if cache_enabled else '' }}" onclick="toggleMode('cache')" title="Bật/tắt Cache danh mục (chỉ quản trị viên)">
+                <span class="dot"></span><span id="cache-label">{{ 'Cache: BẬT' if cache_enabled else 'Cache: TẮT' }}</span>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-title">
+            <h2>Danh mục Sản phẩm Nổi bật</h2>
+            <p>Giao hàng nhanh toàn quốc • Bảo hành chính hãng • Thanh toán an toàn</p>
+        </div>
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Tìm kiếm laptop, bàn phím, chuột, màn hình..." oninput="renderProducts()">
+        </div>
+    </div>
+</section>
+
+<main class="container">
+    <div class="filter-tabs" id="category-tabs">
+        <button class="tab-btn active" onclick="setCategory('ALL', this)">Tất cả sản phẩm</button>
+    </div>
+
+    <div class="shop-layout">
+        <div>
+            <div class="product-grid" id="product-list">
+                <p>Đang tải danh mục sản phẩm...</p>
+            </div>
+        </div>
+
+        <aside class="checkout-card">
+            <h3>🛒 Thông tin Đặt hàng Nhanh</h3>
+            <form id="order-form" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label for="product-select">Sản phẩm đã chọn</label>
+                    <select id="product-select" onchange="updateSummary()" required></select>
+                </div>
+                <div class="form-group">
+                    <label for="quantity">Số lượng</label>
+                    <input type="number" id="quantity" value="1" min="1" max="100" oninput="updateSummary()" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer_name">Họ và tên người nhận</label>
+                    <input type="text" id="customer_name" value="Nguyễn Minh Khang" placeholder="Nhập họ tên khách hàng" required>
+                </div>
+                <div class="form-group">
+                    <label for="customer_phone">Số điện thoại liên hệ</label>
+                    <input type="text" id="customer_phone" value="0912345678" placeholder="Nhập số điện thoại" required>
+                </div>
+                <div class="form-group">
+                    <label for="shipping_address">Địa chỉ giao hàng</label>
+                    <input type="text" id="shipping_address" value="Km10 Nguyễn Trãi, Hà Đông, Hà Nội" placeholder="Nhập địa chỉ nhận hàng" required>
+                </div>
+
+                <div class="summary-box">
+                    <div class="summary-row">
+                        <span>Đơn giá:</span>
+                        <span id="summary-unit-price">0 đ</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Phí vận chuyển:</span>
+                        <span style="color: var(--success); font-weight: 600;">Miễn phí</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Tổng thanh toán:</span>
+                        <span id="summary-total-price">0 đ</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="order-submit-btn">Đặt hàng ngay</button>
+            </form>
+            <div id="order-alert" class="inline-msg"></div>
+        </aside>
+    </div>
+
+    <section class="orders-section">
+        <div class="orders-header">
+            <h3>📦 Đơn hàng vừa đặt gần đây</h3>
+            <span style="font-size: 0.82rem; color: var(--muted);">Tự động cập nhật theo thời gian thực</span>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã đơn hàng</th>
+                        <th>Khách hàng</th>
+                        <th>Số điện thoại</th>
+                        <th>Địa chỉ giao</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Thời gian đặt</th>
+                    </tr>
+                </thead>
+                <tbody id="orders-tbody">
+                    <tr><td colspan="7">Đang tải lịch sử đơn hàng...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+    let allProducts = [];
+    let selectedCategory = 'ALL';
+    let modeState = { pool: {{ 'true' if pool_enabled else 'false' }}, cache: {{ 'true' if cache_enabled else 'false' }} };
+    function esc(v) {
+        return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    const CATEGORY_ICONS = {
+        'Laptop': '💻',
+        'Phụ kiện': '⌨️',
+        'Màn hình': '🖥️',
+        'Âm thanh': '🎧',
+        'Linh kiện': '💾',
+        'Thiết bị mạng': '📡'
+    };
+
+    function formatVND(num) {
+        return Number(num).toLocaleString('vi-VN') + ' đ';
+    }
+
+    function showToast(title, message, type = 'boosted') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <div style="font-size: 1.2rem;">${type === 'boosted' ? '⚡' : '⚙️'}</div>
+            <div>
+                <div style="font-weight: 700; margin-bottom: 2px;">${esc(title)}</div>
+                <div style="font-size: 0.82rem; opacity: 0.9;">${esc(message)}</div>
+            </div>
+        `;
+        container.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = 'opacity 0.3s';
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+
+    async function loadProducts() {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        allProducts = data.products || [];
+
+        const sourceText = data.source === 'MEMORY_CACHE' ? 'Bộ nhớ đệm (Cache)' : 'Cơ sở dữ liệu (MySQL)';
+        document.getElementById('source-badge').textContent = `Nguồn: ${sourceText}`;
+
+        buildCategoryTabs();
+        renderProducts();
+        populateSelect();
+    }
+
+    function buildCategoryTabs() {
+        const tabsEl = document.getElementById('category-tabs');
+        const categories = ['ALL', ...new Set(allProducts.map(p => p.category))];
+        tabsEl.innerHTML = categories.map(cat => {
+            const label = cat === 'ALL' ? 'Tất cả sản phẩm' : cat;
+            const active = selectedCategory === cat ? 'active' : '';
+            return `<button class="tab-btn ${active}" data-cat="${esc(cat)}" onclick="setCategory(this.dataset.cat, this)">${esc(label)}</button>`;
+        }).join('');
+    }
+
+    function setCategory(cat, btnEl) {
+        selectedCategory = cat;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        renderProducts();
+    }
+
+    function renderProducts() {
+        const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+        const filtered = allProducts.filter(p => {
+            const matchCat = selectedCategory === 'ALL' || p.category === selectedCategory;
+            const matchText = p.name.toLowerCase().includes(keyword) || p.sku.toLowerCase().includes(keyword);
+            return matchCat && matchText;
+        });
+
+        const listEl = document.getElementById('product-list');
+        if (filtered.length === 0) {
+            listEl.innerHTML = '<p style="color: var(--muted);">Không tìm thấy sản phẩm phù hợp.</p>';
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(p => {
+            const icon = CATEGORY_ICONS[p.category] || '📦';
+            const inStock = p.stock > 0;
+            return `
+                <div class="product-card">
+                    <div class="product-thumb">
+                        <span class="sku-tag">${esc(p.sku)}</span>
+                        <span class="cat-tag">${esc(p.category)}</span>
+                        <span>${icon}</span>
+                    </div>
+                    <div class="product-body">
+                        <div class="product-title" title="${esc(p.name)}">${esc(p.name)}</div>
+                        <div>
+                            <div class="product-price">${formatVND(p.price)}</div>
+                            <div class="product-stock ${inStock ? '' : 'out'}">
+                                ${inStock ? `✔ Sẵn hàng (${p.stock})` : '✖ Tạm hết hàng'}
+                            </div>
+                            <button class="buy-btn" ${inStock ? '' : 'disabled'} onclick="quickSelect(${p.id})">
+                                ${inStock ? 'Chọn đặt mua' : 'Hết hàng'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function populateSelect() {
+        const selectEl = document.getElementById('product-select');
+        const currentVal = selectEl.value;
+        selectEl.innerHTML = allProducts.map(p =>
+            `<option value="${Number(p.id)}" data-price="${Number(p.price)}">${esc(p.name)} — ${formatVND(p.price)}</option>`
+        ).join('');
+        if (currentVal) selectEl.value = currentVal;
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const selectEl = document.getElementById('product-select');
+        const opt = selectEl.options[selectEl.selectedIndex];
+        const unitPrice = opt ? Number(opt.getAttribute('data-price') || 0) : 0;
+        const qty = Math.max(1, Number(document.getElementById('quantity').value || 1));
+        document.getElementById('summary-unit-price').textContent = formatVND(unitPrice);
+        document.getElementById('summary-total-price').textContent = formatVND(unitPrice * qty);
+    }
+
+    function quickSelect(id) {
+        document.getElementById('product-select').value = id;
+        updateSummary();
+        document.getElementById('customer_name').focus();
+    }
+
+    async function loadOrders() {
+        const res = await fetch('/api/orders');
+        const data = await res.json();
+        const tbody = document.getElementById('orders-tbody');
+        if (!data.orders || data.orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color: var(--muted);">Chưa có đơn hàng nào.</td></tr>';
+            return;
+        }
+        tbody.innerHTML = data.orders.map(o => `
+            <tr>
+                <td><strong>${esc(o.order_code)}</strong></td>
+                <td>${esc(o.customer_name)}</td>
+                <td>${esc(o.customer_phone)}</td>
+                <td>${esc(o.shipping_address)}</td>
+                <td style="color: var(--danger); font-weight: 700;">${formatVND(o.total_amount)}</td>
+                <td><span class="status-pill">Đã xác nhận</span></td>
+                <td>${esc(o.created_at)}</td>
+            </tr>
+        `).join('');
+    }
+
+    async function submitOrder(e) {
+        e.preventDefault();
+        const alertEl = document.getElementById('order-alert');
+        alertEl.className = 'inline-msg';
+
+        const payload = {
+            customer_name: document.getElementById('customer_name').value,
+            customer_phone: document.getElementById('customer_phone').value,
+            shipping_address: document.getElementById('shipping_address').value,
+            items: [{
+                product_id: Number(document.getElementById('product-select').value),
+                quantity: Number(document.getElementById('quantity').value)
+            }]
+        };
+
+        const res = await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)) },
+            body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+            alertEl.className = 'inline-msg ok';
+            alertEl.textContent = `Đặt hàng thành công! Mã đơn: ${data.order.order_code}`;
+            showToast('Đặt hàng thành công', `Mã đơn ${data.order.order_code} (${formatVND(data.order.total_amount)}) đã được ghi nhận.`);
+            await loadProducts();
+            await loadOrders();
+        } else {
+            alertEl.className = 'inline-msg err';
+            alertEl.textContent = data.error || 'Không thể tạo đơn hàng';
+        }
+    }
+
+    async function toggleMode(which) {
+        const res = await fetch('/api/mode', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ [which]: !modeState[which] })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+            showToast('Không đổi được chế độ', data.error || 'Chỉ quản trị viên (máy chủ) được đổi chế độ.', 'standard');
+            return;
+        }
+        modeState = { pool: data.pool, cache: data.cache };
+        for (const k of ['pool', 'cache']) {
+            document.getElementById(k + '-btn').classList.toggle('boosted', modeState[k]);
+            document.getElementById(k + '-label').textContent = (k === 'pool' ? 'Pool: ' : 'Cache: ') + (modeState[k] ? 'BẬT' : 'TẮT');
+        }
+        showToast('Đã đổi chế độ', data.mode_label, modeState.pool || modeState.cache ? 'boosted' : 'standard');
+        await loadProducts();
+    }
+
+    loadProducts();
+    loadOrders();
+</script>
+</body>
+</html>

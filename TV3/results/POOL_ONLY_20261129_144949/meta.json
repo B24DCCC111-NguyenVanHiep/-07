@@ -1,0 +1,40 @@
+{
+  "label": "POOL_ONLY",
+  "started": "2026-11-29T14:49:49",
+  "base_url": "http://127.0.0.1:5000",
+  "mode": {
+    "pool": true,
+    "cache": false
+  },
+  "args": {
+    "levels": [
+      1,
+      5,
+      20,
+      50,
+      100
+    ],
+    "duration": 15,
+    "warmup": 3,
+    "reps": 3,
+    "read_ratio": 0.8,
+    "hot_product": 0,
+    "timeout": 10,
+    "seed": 42,
+    "matrix": true,
+    "set_mode": null,
+    "admin_token": "",
+    "no_reset": false
+  },
+  "host": {
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "cpu": "arm",
+    "logical_cpus": 8,
+    "ram_gb": 8.6,
+    "python": "3.13.2"
+  },
+  "mysql_version": "9.3.0",
+  "server_pid": 21407,
+  "mysqld_found": true,
+  "note": "Web/API, MySQL và công cụ đo cùng chạy trên MỘT máy: số liệu chỉ so sánh tương đối, không suy ra sức chịu tải của hệ thống thật."
+}

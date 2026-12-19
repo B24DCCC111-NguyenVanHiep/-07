@@ -1,0 +1,7 @@
+﻿mode,load_level,rep,concurrency,duration_s,total_requests,ok,biz_4xx,shed_503,server_5xx,net_err,throughput_rps,error_rate_pct,avg_ms,p50_ms,p95_ms,p99_ms,read_p95_ms,write_p95_ms,server_cpu_pct,server_cpu_max,mysqld_cpu_pct,mysqld_cpu_max,loadgen_cpu_pct,sys_cpu_pct,sys_ram_pct,server_rss_mb,mysqld_rss_mb,loadgen_limited,stock_consistent,sold_units,stock_decrease
+BASELINE,1,1,1,5.01,414,414,0,0,0,0,82.56,0.0,12.11,11.12,18.98,22.12,15.35,21.11,29.9,32.5,,,8.8,61.3,84.3,33.5,,False,True,137,137
+BASELINE,1,2,1,5.01,435,435,0,0,0,0,86.85,0.0,11.51,10.7,17.24,21.46,14.82,18.76,31.5,35.3,,,9.2,60.9,79.3,29.6,,False,True,137,137
+BASELINE,10,1,10,5.02,1666,1666,0,0,0,0,331.61,0.0,30.06,27.99,44.0,64.94,35.77,49.77,194.3,203.7,,,42.1,93.0,79.2,31.8,,False,True,569,569
+BASELINE,10,2,10,5.01,1762,1762,0,0,0,0,351.46,0.0,28.4,26.8,40.76,46.09,32.67,44.59,194.5,200.5,,,42.6,90.0,79.8,31.8,,False,True,582,582
+BASELINE,50,1,50,5.13,1135,1135,0,0,0,0,221.3,0.0,224.19,173.52,518.91,730.87,481.9,730.87,159.1,196.3,,,22.9,69.9,80.2,33.8,,False,True,396,396
+BASELINE,50,2,50,5.12,1302,1302,0,0,0,0,254.41,0.0,193.67,137.98,501.06,741.33,492.77,537.74,168.2,192.8,,,25.9,73.3,80.6,43.6,,False,True,429,429
